@@ -141,14 +141,6 @@ button.play{border:0;background:transparent;cursor:pointer}
 #flyBtn{transition:box-shadow .5s ease}
 #flyBtn[data-state="nav"]{box-shadow:0 6px 16px rgba(255,109,5,.35)}
 body.fly-on [data-slot]{visibility:hidden}
-/* final CTA */
-.final{text-align:center}
-.final .box{position:relative;overflow:hidden;border-radius:28px;padding:56px 32px;background:radial-gradient(120% 140% at 50% 0%,#3a3a6b 0%,var(--navy) 45%,#1c1c38 100%);box-shadow:0 30px 60px rgba(28,28,56,.25)}
-.final .box::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--orange),transparent)}
-.final .box::after{content:"";position:absolute;inset:auto -10% -60% -10%;height:80%;background:radial-gradient(closest-side,rgba(255,109,5,.18),transparent);pointer-events:none}
-.final .box>*{position:relative;z-index:1}
-.final h2{max-width:720px;margin:0 auto;color:#fff;font-weight:700;letter-spacing:-.005em}
-.final .lead{margin:18px auto 30px}
 footer{background:var(--navy-deep);color:rgba(255,255,255,.7);padding:28px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 footer img{height:26px}
@@ -288,16 +280,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- FINAL CTA -->
-<section class="final">
-  <div class="wrap">
-    <div class="box">
-      <h2 style="margin-bottom:24px">The next moment that matters is probably this week. Be ready for it.</h2>
-      <a class="btn btn-primary" data-slot="final" href="#">Access the course
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-  </div>
-</section>
 
 <footer>
   <div class="wrap">
@@ -332,10 +314,10 @@ nx.addEventListener('click',()=>tr.scrollBy({left:step()}));
 const upd=()=>{const atStart=tr.scrollLeft<4, atEnd=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4; pv.disabled=atStart; nx.disabled=atEnd;};
 tr.addEventListener('scroll',upd); window.addEventListener('resize',upd); upd();
 
-/* travelling "Access the course" button: hero -> navbar -> final section (smooth, frame-by-frame) */
+/* travelling "Access the course" button: hero -> navbar (smooth, frame-by-frame) */
 (function(){
   const slots={hero:document.querySelector('[data-slot=hero]'),nav:document.querySelector('[data-slot=nav]'),final:document.querySelector('[data-slot=final]')};
-  if(!slots.hero||!slots.nav||!slots.final) return;
+  if(!slots.hero||!slots.nav) return;
   const fly=slots.hero.cloneNode(true); fly.id='flyBtn'; fly.removeAttribute('data-slot'); document.body.appendChild(fly);
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DUR=850;                                   // ms for one hop
@@ -345,7 +327,7 @@ tr.addEventListener('scroll',upd); window.addEventListener('resize',upd); upd();
   const usable=()=>window.innerWidth>=820 && getComputedStyle(slots.nav).display!=='none';
   function pick(){
     const navH=document.querySelector('header').offsetHeight;
-    if(slots.final.getBoundingClientRect().top < window.innerHeight-60) return 'final';
+    if(slots.final && slots.final.getBoundingClientRect().top < window.innerHeight-60) return 'final';
     if(slots.hero.getBoundingClientRect().bottom > navH+8) return 'hero';
     return 'nav';
   }
